@@ -67,8 +67,10 @@
 
 ## Install
 
-1. Download the `.msi` installer from the
-   [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest).
+1. Download an installer from the
+   [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest): the `.msi` (recommended)
+   or, from v0.6.0, the `-setup.exe`. Both install the same app; keep using the type you started with,
+   or uninstall first to switch (settings and compatibility history are kept).
 2. Optionally compare its SHA-256 with the value listed in the release notes
    (`Get-FileHash <file> -Algorithm SHA256` in PowerShell).
 3. Run it and launch **BBRFID Manager** from the Start menu. If SmartScreen warns that the app is not
