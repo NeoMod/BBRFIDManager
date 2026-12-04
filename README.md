@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NeoMod/BBRFIDManager/releases/latest"><img alt="Latest release" src="https://img.shields.io/badge/release-v0.5.0-2563eb?style=flat-square"></a>
+  <a href="https://github.com/NeoMod/BBRFIDManager/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/NeoMod/BBRFIDManager?style=flat-square&color=2563eb"></a>
   <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows%2010%2B-0078d4?style=flat-square">
   <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-7c3aed?style=flat-square"></a>
 </p>
