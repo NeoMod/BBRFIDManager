@@ -32,7 +32,8 @@
 ## Highlights
 
 - **Ready on first launch.** The Library arrives from a signed online catalog — no Git, no cloning,
-  no folders to pick. Category → Material → Color → Source UID selection, with UID tiles at a glance.
+  no folders to pick. Pick Category and Material, then a color tile showing the real filament color
+  and how many UIDs match your filter, then a Source UID tile.
 - **Verified, not just downloaded.** Every catalog and tag dump is checked against signatures and
   hashes anchored in the app before it is used. Tampered or rolled-back data is refused.
 - **Fast and offline-friendly.** The last verified Library is shown immediately at startup and
@@ -80,7 +81,7 @@ old local library checkout is no longer used and can be deleted once you no long
 
 | Workspace | Use it for |
 |---|---|
-| **Library** | Library status and refresh; Category → Material → Color → Source UID selection; compatibility filter. |
+| **Library** | Library status and refresh; Category and Material, then color tiles and Source UID tiles; compatibility filter. |
 | **Read** | RDV4 build and COM-port setup, read-only tag information and UID check, selected-profile dump reads. |
 | **Write** | An explicitly confirmed fixed restore with full readback comparison for eligible source profiles. |
 | **Compatibility** | Local Working / Untested / Not Working / Needs Retest results, notes, import and export. |
@@ -127,6 +128,8 @@ More help, and what to remove from logs and screenshots before posting, is in [S
 
 ## Release history
 
+- **v0.6** — Color tiles with real filament swatches and matching-UID counts replace the Color and
+  Source UID dropdowns.
 - **v0.5** — Signed online Library replaces the local Git checkout; instant cached startup with
   background refresh; light/dark themes; faster COM-port discovery; source-integrity checks.
 - **v0.4** — Tabbed workspaces, compatibility history import/export, tag-state badges, faster scanning.
