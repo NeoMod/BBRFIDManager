@@ -66,7 +66,7 @@
 
 ## Install
 
-1. Download the installer (`.msi`, or the `-setup.exe`) from the
+1. Download the `.msi` installer from the
    [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest).
 2. Optionally compare its SHA-256 with the value listed in the release notes
    (`Get-FileHash <file> -Algorithm SHA256` in PowerShell).
