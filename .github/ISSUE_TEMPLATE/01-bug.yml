@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a reproducible problem with BBRFID Manager.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve BBRFID Manager. Search existing issues first.
+        Reports and attachments are public: remove personal paths, usernames, private notes,
+        and credentials. Do not attach configuration/history databases or whole PM3 builds.
+        Hardware operations are not required to submit a report.
+  - type: input
+    id: app-version
+    attributes:
+      label: BBRFID Manager version
+      placeholder: "For example: v0.5.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      placeholder: "For example: Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Describe the actions leading to the problem and which workspace was open.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Relevant hardware and firmware (optional)
+      description: Include RDV4/build/firmware or AMS/printer details only if relevant. Do not run a write just for this report.
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostic excerpt (optional)
+      description: Review output for personal paths and private notes before pasting. For compatibility problems, distinguish readback from AMS acceptance.
+      render: text

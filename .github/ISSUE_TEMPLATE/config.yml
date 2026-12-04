@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Setup, troubleshooting, and privacy guidance
+    url: https://github.com/NeoMod/BBRFIDManager/blob/main/SUPPORT.md
+    about: Read the support guidance before posting public logs or screenshots.

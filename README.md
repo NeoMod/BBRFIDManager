@@ -1,0 +1,143 @@
+<p align="center">
+  <img src="images/icon.png" width="96" height="96" alt="BBRFID Manager icon">
+</p>
+
+<h1 align="center">BBRFID Manager</h1>
+
+<p align="center">
+  Browse the public Bambu Lab RFID library, keep your own AMS compatibility notes,<br>
+  and program tags through a deliberately constrained Proxmark3 workflow with readback verification.
+</p>
+
+<p align="center">
+  <a href="https://github.com/NeoMod/BBRFIDManager/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/NeoMod/BBRFIDManager?style=flat-square&color=2563eb"></a>
+  <img alt="Platform: Windows" src="https://img.shields.io/badge/platform-Windows%2010%2B-0078d4?style=flat-square">
+  <a href="LICENSE"><img alt="License: PolyForm Noncommercial 1.0.0" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-7c3aed?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/NeoMod/BBRFIDManager/releases/latest"><b>Download for Windows</b></a> ·
+  <a href="https://github.com/NeoMod/BBRFIDManager/issues/new/choose">Report a bug or request a feature</a> ·
+  <a href="SUPPORT.md">Support</a>
+</p>
+
+![BBRFID Manager Library workspace](images/01-library.png)
+
+> **Independent project.** BBRFID Manager is not affiliated with, sponsored by, or endorsed by Bambu
+> Lab. Profile data comes from the community
+> [Bambu Lab RFID Library](https://github.com/queengooborg/Bambu-Lab-RFID-Library), credited to its
+> maintainers and used read-only. This repository hosts releases, documentation and feedback; the
+> application source is maintained privately.
+
+## Highlights
+
+- **Ready on first launch.** The Library arrives from a signed online catalog — no Git, no cloning,
+  no folders to pick. Category → Material → Color → Source UID selection, with UID tiles at a glance.
+- **Verified, not just downloaded.** Every catalog and tag dump is checked against signatures and
+  hashes anchored in the app before it is used. Tampered or rolled-back data is refused.
+- **Fast and offline-friendly.** The last verified Library is shown immediately at startup and
+  refreshed in the background; an unchanged catalog is not downloaded again. Without network, the
+  saved verified Library stays available.
+- **Your compatibility history stays yours.** Mark profiles Working / Not Working with notes; data is
+  stored locally per UID and dump fingerprint, and can be exported or imported.
+- **Careful Proxmark3 RDV4 workflow.** Fixed, read-only diagnostics; an explicitly confirmed restore
+  followed by a full 64-block readback comparison; or a copyable command if you prefer to run it yourself.
+- **Light and dark themes.**
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Read workspace](images/02-read.png) | ![Write workspace](images/03-write.png) |
+| **Read** — configure an extracted RDV4 build, confirm the COM port, inspect tags read-only. | **Write** — review the selected source and reader readiness before an explicitly confirmed restore. |
+| ![Compatibility workspace](images/04-compatibility.png) | ![Commands workspace](images/05-commands.png) |
+| **Compatibility** — record local AMS results and notes; export or import your history. | **Commands** — copy the exact restore command without the app executing it. |
+
+<p align="center"><img src="images/01-library-light.png" width="70%" alt="Library workspace in the light theme"><br><em>Light theme</em></p>
+
+## Requirements
+
+- **Windows 10 or later** with the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)
+  (already present on current Windows).
+- An **internet connection** for the first Library download. Afterwards the verified Library also
+  works offline.
+- **Optional: Proxmark3 RDV4.** A manually downloaded, extracted 512 KB Iceman/RRG RDV4 build with
+  matching firmware. Confirm the device works through that build's `pm3.bat` before using the app.
+
+## Install
+
+1. Download the installer (`.msi`, or the `-setup.exe`) from the
+   [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest).
+2. Optionally compare its SHA-256 with the value listed in the release notes
+   (`Get-FileHash <file> -Algorithm SHA256` in PowerShell).
+3. Run it and launch **BBRFID Manager** from the Start menu. If SmartScreen warns that the app is not
+   yet widely recognized, check that the file came from this release page before continuing.
+
+Upgrading from v0.4.x: install over the previous version. Your compatibility history is kept; the
+old local library checkout is no longer used and can be deleted once you no longer need it.
+
+## Using the app
+
+| Workspace | Use it for |
+|---|---|
+| **Library** | Library status and refresh; Category → Material → Color → Source UID selection; compatibility filter. |
+| **Read** | RDV4 build and COM-port setup, read-only tag information and UID check, selected-profile dump reads. |
+| **Write** | An explicitly confirmed fixed restore with full readback comparison for eligible source profiles. |
+| **Compatibility** | Local Working / Untested / Not Working / Needs Retest results, notes, import and export. |
+| **Commands** | A copyable `hf mf restore` command for running in your own Proxmark3 client. |
+
+### Compatibility statuses
+
+| Status | Meaning |
+|---|---|
+| **Working** | You confirmed that this exact source UID and dump were accepted by an AMS. |
+| **Untested** | No local result exists for this exact source dump. |
+| **Not Working** | You marked this source dump as failed or not accepted. |
+| **Needs Retest** | The UID has history, but its dump fingerprint has changed since. |
+
+Statuses are your own observations and are never changed automatically, nor sent anywhere.
+
+### Tag-state badges
+
+After a read-only information read, a badge reports what the reader observed: **Rewrite-capable
+(Gen4 GDM/USCUID)**, **Magic: unexpected family**, **Not writable: NTAG/Ultralight**, **Not magic
+reported**, or **Unchecked**. Badges describe reader output only; they do not guarantee AMS acceptance.
+
+## Safety
+
+> **FUID programming can be irreversible for some tag types.** Confirm hardware-specific procedures
+> independently before programming.
+
+- BBRFID Manager runs only its own fixed Proxmark3 actions. It does not flash firmware, invoke
+  `pm3.bat`, accept arbitrary commands or modify source dumps.
+- A successful readback proves that the tag matches the selected source bytes — not that a given AMS
+  will accept it.
+- An upstream `✅` marks available source data, not a verified clone on your AMS.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| **Library does not load on first start** | Check your internet connection, then use **Refresh Library**. A verification error means the downloaded data was refused for safety; retry later and report it if it persists. |
+| **COM port is missing** | Connect the RDV4, wait for Windows to enumerate it, use **Refresh COM Ports**, then confirm the right `COM<number>`. |
+| **PM3 reports a DLL/setup problem** | Keep the extracted RDV4 folder intact and confirm it works through its `pm3.bat`; the app uses that build's `client/proxmark3.exe`. |
+| **Read UID does not match the source** | Recheck the physical tag and the selected Source UID. |
+
+More help, and what to remove from logs and screenshots before posting, is in [SUPPORT.md](SUPPORT.md).
+
+## Release history
+
+- **v0.5** — Signed online Library replaces the local Git checkout; instant cached startup with
+  background refresh; light/dark themes; faster COM-port discovery; source-integrity checks.
+- **v0.4** — Tabbed workspaces, compatibility history import/export, tag-state badges, faster scanning.
+- **v0.3** — Confirmed restore with full readback verification.
+- **v0.2** — Proxmark3 RDV4 detection and read-only diagnostics.
+
+Full notes for each version are on the [Releases](https://github.com/NeoMod/BBRFIDManager/releases) page.
+
+## License
+
+BBRFID Manager is available under the [PolyForm Noncommercial License 1.0.0](LICENSE), which permits
+noncommercial use only. For commercial use, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
+
+Bambu Lab is a trademark of its respective owner; it is used here only to describe compatibility.

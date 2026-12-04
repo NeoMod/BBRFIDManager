@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement to BBRFID Manager.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search existing requests first. Please describe the problem, not just a desired implementation.
+        Requests are public and do not imply a commitment or release date. Remove personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested improvement
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Current workaround or alternatives (optional)
