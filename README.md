@@ -131,7 +131,7 @@ More help, and what to remove from logs and screenshots before posting, is in [S
 ## Release history
 
 - **v0.6** — Color tiles with real filament swatches and matching-UID counts replace the Color and
-  Source UID dropdowns.
+  Source UID dropdowns; v0.6.1 arranges them in an equal-width grid with larger swatches.
 - **v0.5** — Signed online Library replaces the local Git checkout; instant cached startup with
   background refresh; light/dark themes; faster COM-port discovery; source-integrity checks.
 - **v0.4** — Tabbed workspaces, compatibility history import/export, tag-state badges, faster scanning.
