@@ -1,6 +1,6 @@
 # Screenshots
 
-Captured from the v0.7.0 release build (isolated app data) at a 1280×820 window, using the public Library and no
+Captured from the v0.7.1 release build (isolated app data) at a 1280×820 window, using the public Library and no
 configured reader. Profile names, UIDs and hashes shown are public upstream data.
 
 | File | Content |
