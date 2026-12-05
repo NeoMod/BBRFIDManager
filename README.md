@@ -173,6 +173,7 @@ More help, and what to remove from logs and screenshots before posting, is in [S
 
 ## Release history
 
+- **v0.7.2** — Shows a warning when the same tag data is filed under more than one color.
 - **v0.7.1** — Graphite theme: calmer dark and light themes, search and filters on one row, compact
   Library status and Untested marks.
 - **v0.7** — Written-tags record with counts on tiles; Library search, favourites and Written /
