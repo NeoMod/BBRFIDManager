@@ -100,6 +100,25 @@ old local library checkout is no longer used and can be deleted once you no long
 
 Statuses are your own observations and are never changed automatically, nor sent anywhere.
 
+### Invalid and Blocked profiles
+
+A few Source UID tiles show **INVALID** or **BLOCKED** in place of a status. Neither can be written to
+a tag:
+
+| Badge | Meaning |
+|---|---|
+| **INVALID** | The source is incomplete: its dump or key file is missing. |
+| **BLOCKED** | The Library withheld this source. It is quarantined or retired, or its files failed the Library's checks: for example, several conflicting dump files in one folder, or a folder name that does not match the dump. It is also shown when a downloaded copy fails the app's own verification. |
+
+They stay in the list on purpose. The Library mirrors the upstream collection as it is, so you can
+see that a UID exists and why it cannot be used, rather than wondering where it went. Select a tile
+to see the exact reason under **Source integrity**. A blocked source becomes usable again once the
+upstream data is corrected and the Library is updated. Choosing a color never selects one of these
+tiles automatically.
+
+A tile with an **ⓘ** mark has a folder name that differs from the UID in its dump (for example
+`930AC109 - 250g`). The tile shows the UID that a written tag will carry, with the folder name below.
+
 ### Tag-state badges
 
 After a read-only information read, a badge reports what the reader observed: **Rewrite-capable
