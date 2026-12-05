@@ -39,8 +39,14 @@
 - **Fast and offline-friendly.** The last verified Library is shown immediately at startup and
   refreshed in the background; an unchanged catalog is not downloaded again. Without network, the
   saved verified Library stays available.
+- **Find the right spool fast.** Search the whole Library, star favourite materials and colors, and
+  filter by compatibility, written or not, and spool weight. Each source shows its spool weight and
+  production date, read from the tag data, and the newest source is pre-selected.
 - **Your compatibility history stays yours.** Mark profiles Working / Not Working with notes; data is
   stored locally per UID and dump fingerprint, and can be exported or imported.
+- **Remembers what you wrote.** Every tag write (verified or failed) is recorded on this computer;
+  tiles show how often a source was written, and **Copy label** puts material, color and UID on the
+  clipboard for the spool.
 - **Careful Proxmark3 RDV4 workflow.** Fixed, read-only diagnostics; an explicitly confirmed restore
   followed by a full 64-block readback comparison; or a copyable command if you prefer to run it yourself.
 - **Light and dark themes.**
@@ -52,7 +58,7 @@
 | ![Read workspace](images/02-read.png) | ![Write workspace](images/03-write.png) |
 | **Read** — configure an extracted RDV4 build, confirm the COM port, inspect tags read-only. | **Write** — review the selected source and reader readiness before an explicitly confirmed restore. |
 | ![Compatibility workspace](images/04-compatibility.png) | ![Commands workspace](images/05-commands.png) |
-| **Compatibility** — record local AMS results and notes; export or import your history. | **Commands** — copy the exact restore command without the app executing it. |
+| **Compatibility** — record local AMS results and notes, see the tags written from this computer; export or import both. | **Commands** — copy the exact restore command without the app executing it. |
 
 <p align="center"><img src="images/01-library-light.png" width="70%" alt="Library workspace in the light theme"><br><em>Light theme</em></p>
 
@@ -79,14 +85,28 @@
 Upgrading from v0.4.x: install over the previous version. Your compatibility history is kept; the
 old local library checkout is no longer used and can be deleted once you no longer need it.
 
+### Keep the app up to date
+
+The Library is served online and gains new data over time (for example color swatches). An older
+app keeps working with a newer Library: it simply ignores data it does not know yet. So if a feature
+described in the release notes is missing, or a value shows as **Unknown**, first install the
+[latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest) over your current one
+(settings, compatibility history and written-tag records are kept). If you already have the latest
+app, the Library may still be rolling out the matching data; use **Refresh Library** again later.
+
+The app tells you itself: about once a day it asks GitHub for the latest release and, when a newer
+one exists, shows a notice with a link to its release page. It never downloads or installs anything.
+**Dismiss** hides the notice for that version; turn the check off with **Check for new releases**
+below the theme selector.
+
 ## Using the app
 
 | Workspace | Use it for |
 |---|---|
-| **Library** | Library status and refresh; Category and Material, then color tiles and Source UID tiles; compatibility filter. |
+| **Library** | Library status and refresh; search; Category and Material (star your favourites), then color tiles and Source UID tiles with spool weight and production date; compatibility, written and spool-weight filters; **Copy label** (material, color, UID) for the spool. |
 | **Read** | RDV4 build and COM-port setup, read-only tag information and UID check, selected-profile dump reads. |
-| **Write** | An explicitly confirmed fixed restore with full readback comparison for eligible source profiles. |
-| **Compatibility** | Local Working / Untested / Not Working / Needs Retest results, notes, import and export. |
+| **Write** | An explicitly confirmed fixed restore with full readback comparison for eligible source profiles; how often this computer has written the source; **Copy label** after a verified write. |
+| **Compatibility** | Local Working / Untested / Not Working / Needs Retest results, notes, import and export; the list of tags written from this computer (with its own export and import). |
 | **Commands** | A copyable `hf mf restore` command for running in your own Proxmark3 client. |
 
 ### Compatibility statuses
@@ -135,6 +155,9 @@ reported**, or **Unchecked**. Badges describe reader output only; they do not gu
 - A successful readback proves that the tag matches the selected source bytes — not that a given AMS
   will accept it.
 - An upstream `✅` marks available source data, not a verified clone on your AMS.
+- Network use: the verified Library service, and (unless turned off) one daily request to GitHub's
+  public release information for the update notice. Your history and written-tag records stay on
+  this computer.
 
 ## Troubleshooting
 
@@ -144,11 +167,15 @@ reported**, or **Unchecked**. Badges describe reader output only; they do not gu
 | **COM port is missing** | Connect the RDV4, wait for Windows to enumerate it, use **Refresh COM Ports**, then confirm the right `COM<number>`. |
 | **PM3 reports a DLL/setup problem** | Keep the extracted RDV4 folder intact and confirm it works through its `pm3.bat`; the app uses that build's `client/proxmark3.exe`. |
 | **Read UID does not match the source** | Recheck the physical tag and the selected Source UID. |
+| **A feature from the release notes is missing, or values show as Unknown** | Install the [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest); an older app ignores Library data it does not know. Already up to date? **Refresh Library** later, the Library may still be updating. See [Keep the app up to date](#keep-the-app-up-to-date). |
 
 More help, and what to remove from logs and screenshots before posting, is in [SUPPORT.md](SUPPORT.md).
 
 ## Release history
 
+- **v0.7** — Written-tags record with counts on tiles; Library search, favourites and Written /
+  Spool weight filters; spool weight and production date for each source; Copy label; a notice when
+  a newer release is available.
 - **v0.6** — Color tiles with real filament swatches and matching-UID counts replace the Color and
   Source UID dropdowns; v0.6.1 arranges them in an equal-width grid with larger swatches; v0.6.2
   keeps compatibility results with the exact dump, shows the tag UID when a folder name differs, and
