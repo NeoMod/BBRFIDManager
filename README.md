@@ -60,7 +60,9 @@
 | ![Compatibility workspace](images/04-compatibility.png) | ![Commands workspace](images/05-commands.png) |
 | **Compatibility** — record local AMS results and notes, see the tags written from this computer; export or import both. | **Commands** — copy the exact restore command without the app executing it. |
 
-<p align="center"><img src="images/01-library-light.png" width="70%" alt="Library workspace in the light theme"><br><em>Light theme</em></p>
+| ![Library search](images/06-search.png) | ![Library workspace in the light theme](images/01-library-light.png) |
+|---|---|
+| **Search** — find any material, color, UID or note across the whole Library. | **Light theme** — with starred favourite materials and colors listed first. |
 
 ## Requirements
 
@@ -82,68 +84,22 @@
 3. Run it and launch **BBRFID Manager** from the Start menu. If SmartScreen warns that the app is not
    yet widely recognized, check that the file came from this release page before continuing.
 
-Upgrading from v0.4.x: install over the previous version. Your compatibility history is kept; the
-old local library checkout is no longer used and can be deleted once you no longer need it.
+To update, install the latest release over your current version; settings and history are kept.
+The app shows a notice when a newer release exists. More: [Install and update](https://github.com/NeoMod/BBRFIDManager/wiki/Install-and-Update).
 
-### Keep the app up to date
+## Documentation
 
-The Library is served online and gains new data over time (for example color swatches). An older
-app keeps working with a newer Library: it simply ignores data it does not know yet. So if a feature
-described in the release notes is missing, or a value shows as **Unknown**, first install the
-[latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest) over your current one
-(settings, compatibility history and written-tag records are kept). If you already have the latest
-app, the Library may still be rolling out the matching data; use **Refresh Library** again later.
+The [wiki](https://github.com/NeoMod/BBRFIDManager/wiki) has step-by-step help:
 
-The app tells you itself: about once a day it asks GitHub for the latest release and, when a newer
-one exists, shows a notice with a link to its release page. It never downloads or installs anything.
-**Dismiss** hides the notice for that version; turn the check off with **Check for new releases**
-below the theme selector.
-
-## Using the app
-
-| Workspace | Use it for |
+| Topic | Wiki page |
 |---|---|
-| **Library** | Library status and refresh; search; Category and Material (star your favourites), then color tiles and Source UID tiles with spool weight and production date; compatibility, written and spool-weight filters; **Copy label** (material, color, UID) for the spool. |
-| **Read** | RDV4 build and COM-port setup, read-only tag information and UID check, selected-profile dump reads. |
-| **Write** | An explicitly confirmed fixed restore with full readback comparison for eligible source profiles; how often this computer has written the source; **Copy label** after a verified write. |
-| **Compatibility** | Local Working / Untested / Not Working / Needs Retest results, notes, import and export; the list of tags written from this computer (with its own export and import). |
-| **Commands** | A copyable `hf mf restore` command for running in your own Proxmark3 client. |
-
-### Compatibility statuses
-
-| Status | Meaning |
-|---|---|
-| **Working** | You confirmed that this exact source UID and dump were accepted by an AMS. |
-| **Untested** | No local result exists for this exact source dump. |
-| **Not Working** | You marked this source dump as failed or not accepted. |
-| **Needs Retest** | The UID has history, but its dump fingerprint has changed since. |
-
-Statuses are your own observations and are never changed automatically, nor sent anywhere.
-
-### Invalid and Blocked profiles
-
-A few Source UID tiles show **INVALID** or **BLOCKED** in place of a status. Neither can be written to
-a tag:
-
-| Badge | Meaning |
-|---|---|
-| **INVALID** | The source is incomplete: its dump or key file is missing. |
-| **BLOCKED** | The Library withheld this source. It is quarantined or retired, or its files failed the Library's checks: for example, several conflicting dump files in one folder, or a folder name that does not match the dump. It is also shown when a downloaded copy fails the app's own verification. |
-
-They stay in the list on purpose. The Library mirrors the upstream collection as it is, so you can
-see that a UID exists and why it cannot be used, rather than wondering where it went. Select a tile
-to see the exact reason under **Source integrity**. A blocked source becomes usable again once the
-upstream data is corrected and the Library is updated. Choosing a color never selects one of these
-tiles automatically.
-
-A tile with an **ⓘ** mark has a folder name that differs from the UID in its dump (for example
-`930AC109 - 250g`). The tile shows the UID that a written tag will carry, with the folder name below.
-
-### Tag-state badges
-
-After a read-only information read, a badge reports what the reader observed: **Rewrite-capable
-(Gen4 GDM/USCUID)**, **Magic: unexpected family**, **Not writable: NTAG/Ultralight**, **Not magic
-reported**, or **Unchecked**. Badges describe reader output only; they do not guarantee AMS acceptance.
+| Install, update and the update notice | [Install and update](https://github.com/NeoMod/BBRFIDManager/wiki/Install-and-Update) |
+| Finding profiles, filters, INVALID / BLOCKED / ⓘ tiles | [Library](https://github.com/NeoMod/BBRFIDManager/wiki/Library) |
+| RDV4 build, COM port, read-only reads, tag-state badges | [Proxmark3 setup and reading](https://github.com/NeoMod/BBRFIDManager/wiki/Proxmark3-Setup) |
+| Confirmed write, readback check, copyable command | [Writing tags](https://github.com/NeoMod/BBRFIDManager/wiki/Writing-Tags) |
+| Working / Untested / Not Working / Needs Retest, export and import | [Compatibility history](https://github.com/NeoMod/BBRFIDManager/wiki/Compatibility-History) |
+| What the app connects to and why | [Network and privacy](https://github.com/NeoMod/BBRFIDManager/wiki/Network-and-Privacy) |
+| Common problems | [Troubleshooting](https://github.com/NeoMod/BBRFIDManager/wiki/Troubleshooting) |
 
 ## Safety
 
@@ -152,27 +108,18 @@ reported**, or **Unchecked**. Badges describe reader output only; they do not gu
 
 - BBRFID Manager runs only its own fixed Proxmark3 actions. It does not flash firmware, invoke
   `pm3.bat`, accept arbitrary commands or modify source dumps.
-- A successful readback proves that the tag matches the selected source bytes — not that a given AMS
+- A successful readback proves that the tag matches the selected source bytes, not that a given AMS
   will accept it.
-- An upstream `✅` marks available source data, not a verified clone on your AMS.
-- Network use: the verified Library service, and (unless turned off) one daily request to GitHub's
-  public release information for the update notice. Your history and written-tag records stay on
-  this computer.
+- The app connects only to the BBRFID Library service (the signed catalog, and an anonymous daily
+  active-user count you can turn off) and GitHub (tag files and the daily update check). Your history and written-tag records stay on this computer. Details:
+  [Network and privacy](https://github.com/NeoMod/BBRFIDManager/wiki/Network-and-Privacy).
 
-## Troubleshooting
-
-| Problem | What to check |
-|---|---|
-| **Library does not load on first start** | Check your internet connection, then use **Refresh Library**. A verification error means the downloaded data was refused for safety; retry later and report it if it persists. |
-| **COM port is missing** | Connect the RDV4, wait for Windows to enumerate it, use **Refresh COM Ports**, then confirm the right `COM<number>`. |
-| **PM3 reports a DLL/setup problem** | Keep the extracted RDV4 folder intact and confirm it works through its `pm3.bat`; the app uses that build's `client/proxmark3.exe`. |
-| **Read UID does not match the source** | Recheck the physical tag and the selected Source UID. |
-| **A feature from the release notes is missing, or values show as Unknown** | Install the [latest release](https://github.com/NeoMod/BBRFIDManager/releases/latest); an older app ignores Library data it does not know. Already up to date? **Refresh Library** later, the Library may still be updating. See [Keep the app up to date](#keep-the-app-up-to-date). |
-
-More help, and what to remove from logs and screenshots before posting, is in [SUPPORT.md](SUPPORT.md).
+For help and reporting problems, see [SUPPORT.md](SUPPORT.md).
 
 ## Release history
 
+- **v0.7.3** — Wiki help pages, a shorter update notice, a cleaner Library panel, and an anonymous
+  active-user count you can turn off.
 - **v0.7.2** — Shows a warning when the same tag data is filed under more than one color.
 - **v0.7.1** — Graphite theme: calmer dark and light themes, search and filters on one row, compact
   Library status and Untested marks.
